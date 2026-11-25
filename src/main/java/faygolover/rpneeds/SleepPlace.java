@@ -111,6 +111,9 @@ final class SleepPlace {
         double m = 1;
         if (RpCoreAPI.stress(sp) >= NeedsConfig.STRESS_SLOW_FROM.get()) m *= NeedsConfig.STRESS_SLEEP_MULT.get();
         if (drunk(sp)) m *= NeedsConfig.DRUNK_SLEEP_MULT.get();
+        // Боль мешает спать: сон прерывистый (седация снимает, как и запрет уснуть).
+        BodyProvider body = RpCoreAPI.body();
+        if (body != null && body.pain(sp) >= NeedsConfig.PAIN_SLOW_SLEEP_FROM.get() && body.sedation(sp) < 20) m *= NeedsConfig.PAIN_SLEEP_MULT.get();
         if (temperatureLevel(sp, place) == 1) m *= NeedsConfig.TEMP_SLEEP_MULT.get();
         return m;
     }

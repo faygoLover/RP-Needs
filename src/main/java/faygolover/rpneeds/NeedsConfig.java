@@ -53,6 +53,8 @@ public final class NeedsConfig {
     public static final ForgeConfigSpec.DoubleValue COOLDOWN_ABOVE;
     public static final ForgeConfigSpec.IntValue COOLDOWN_SECONDS;
     public static final ForgeConfigSpec.DoubleValue PAIN_NO_SLEEP;
+    public static final ForgeConfigSpec.DoubleValue PAIN_SLOW_SLEEP_FROM;
+    public static final ForgeConfigSpec.DoubleValue PAIN_SLEEP_MULT;
     public static final ForgeConfigSpec.DoubleValue NIGHTMARE_PER_SLEEPS;
     public static final ForgeConfigSpec.DoubleValue VOICE_RADIUS;
     public static final ForgeConfigSpec.DoubleValue SHOT_RADIUS;
@@ -115,6 +117,10 @@ public final class NeedsConfig {
                 .defineInRange("cooldown_seconds", 120, 0, 3600);
         PAIN_NO_SLEEP = b.comment("Боль (RP Medicine) выше этого не даёт уснуть; седация 20+ (диазепам) снимает запрет.")
                 .defineInRange("pain_no_sleep", 70.0, 0.0, 101.0);
+        PAIN_SLOW_SLEEP_FROM = b.comment("С этой боли (RP Medicine) сон прерывистый: восстанавливает медленнее (pain_sleep_mult).")
+                .defineInRange("pain_slow_sleep_from", 40.0, 0.0, 101.0);
+        PAIN_SLEEP_MULT = b.comment("Скорость сна при такой боли: множитель.")
+                .defineInRange("pain_sleep_mult", 0.6, 0.0, 1.0);
         NIGHTMARE_PER_SLEEPS = b.comment("Кошмар в кровати при полном рассудке — примерно раз за столько полных снов.",
                         "Хуже место и ниже рассудок — чаще (см. дизайн). 0 — без кошмаров.")
                 .defineInRange("nightmare_per_sleeps", 10.0, 0.0, 10000.0);
