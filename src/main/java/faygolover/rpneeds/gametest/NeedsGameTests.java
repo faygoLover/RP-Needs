@@ -111,8 +111,8 @@ public final class NeedsGameTests {
 
     static void setSatiety(ServerPlayer p, double share) {
         var m = food(p);
-        m.stomach = 0;
-        m.energy = share * faygolover.rpculinary.core.Settings.get().reserveKcal;
+        m.gut = 0;
+        m.sat = share * 100;
     }
 
     static BlockPos bed(GameTestHelper h) {
